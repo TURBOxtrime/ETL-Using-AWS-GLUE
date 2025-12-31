@@ -1,0 +1,32 @@
+# AWS Glue ETL – BigMart Sales Transformation
+
+This project demonstrates a simple ETL pipeline using AWS Glue and PySpark.
+The job reads a CSV file from Amazon S3, performs data cleaning and feature engineering, and writes the transformed dataset back to S3 in Parquet format.
+
+### Features
+
+-Extracts data from S3 (CSV format)
+-Cleans and transforms dataset using PySpark
+-Handles missing values
+-Adds new calculated fields (Outlet_Age, Avg_Sales)
+-Saves the output to S3 in Parquet format
+
+
+### How It Works
+
+-Reads source CSV file using AWS Glue's Spark environment
+-Performs transformations:
+-Fill missing Item_Weight using average per Item_Type
+-Fill missing Outlet_Size with "Medium"
+-Calculate Outlet_Age
+-Compute Avg_Sales per Outlet_Identifier
+-Writes final dataset to S3 in Parquet format
+
+### Running the Glue Job
+
+-Open AWS Glue → Jobs
+-Create a new job using Script editor
+-Paste the provided ETL script
+-Replace bucket information in script
+-Select Glue Version 4.0+
+-Run the job
